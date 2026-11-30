@@ -29,22 +29,16 @@ python -m pip install langchain langchain-openai langgraph langgraph-checkpoint-
 
 ## Local configuration
 
-Create a `.env` file in the project directory:
+Create local config files from the examples:
 
-```text
-OPENAI_API_KEY=your_openai_api_key
+```powershell
+Copy-Item .env.example .env
+Copy-Item employees.example.json employees.json
 ```
 
-The assistant also expects a local `employees.json` file. The example conversations use employee IDs `E101` and `E103`; add those IDs with your own employee details:
+Then replace the placeholder value in `.env` with your OpenAI API key. The employee example uses demo identities for IDs `E101` and `E103`; update them with appropriate local test details if needed.
 
-```json
-{
-  "E101": { "name": "Demo Employee One", "team": "Training", "role": "employee" },
-  "E103": { "name": "Demo Employee Two", "team": "Development", "role": "employee" }
-}
-```
-
-Room definitions are in `rooms.json`. Booking records are stored in `bookings.json`; chat checkpoints and long-term preferences are stored in `chat_memory.db` and `long_term_memory.db`. Keep runtime files local; they are not included in this repository. Do not commit `.env`, employee or booking records, or local databases because they may contain credentials or personal data.
+Room definitions are in `rooms.json`. Booking records are stored in `bookings.json`; chat checkpoints and long-term preferences are stored in `chat_memory.db` and `long_term_memory.db`. Keep `.env`, `employees.json`, booking records, databases, and raw logs local; they may contain credentials or personal data and are not included in this repository.
 
 ## Run
 

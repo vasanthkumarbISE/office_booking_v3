@@ -1,0 +1,4 @@
+{
+  "E101": { "name": "Demo Employee One", "team": "Demo Team", "role": "employee" },
+  "E103": { "name": "Demo Employee Two", "team": "Demo Team", "role": "employee" }
+}
