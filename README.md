@@ -44,7 +44,7 @@ The assistant also expects a local `employees.json` file. The example conversati
 }
 ```
 
-Room definitions are in `rooms.json`. Booking records are stored in `bookings.json`; chat checkpoints and long-term preferences are stored in `chat_memory.db` and `long_term_memory.db`. These local files are ignored by Git so credentials and personal data are not included in the repository.
+Room definitions are in `rooms.json`. Booking records are stored in `bookings.json`; chat checkpoints and long-term preferences are stored in `chat_memory.db` and `long_term_memory.db`. Keep runtime files local; they are not included in this repository. Do not commit `.env`, employee or booking records, or local databases because they may contain credentials or personal data.
 
 ## Run
 
