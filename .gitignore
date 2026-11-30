@@ -1,0 +1,8 @@
+.env
+*.db
+bookings.json
+employees.json
+run_output*
+*.zip
+__pycache__/
+*.py[cod]
