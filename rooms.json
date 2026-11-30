@@ -1,0 +1,7 @@
+{
+  "Ganga": { "capacity": 4, "floor": 1, "equipment": ["tv"] },
+  "Yamuna": { "capacity": 6, "floor": 1, "equipment": ["tv", "whiteboard"] },
+  "Kaveri": { "capacity": 10, "floor": 2, "equipment": ["projector", "whiteboard"] },
+  "Krishna": { "capacity": 12, "floor": 2, "equipment": ["projector", "video call"] },
+  "Godavari": { "capacity": 30, "floor": 3, "equipment": ["projector", "video call", "mic"] }
+}
