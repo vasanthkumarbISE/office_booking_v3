@@ -1,0 +1,131 @@
+
+########################################################################
+EMPLOYEE: EMPLOYEE_1 | THREAD: EMPLOYEE_1-chat-1
+########################################################################
+
+[Question 1]
+USER: Remember that my usual room is Room A.
+TOOL CALL: save_memory({'fact_name': 'usual_room', 'fact_value': 'Room A'})
+TOOL RESULT (save_memory): {"status": "success", "message": "Saved memory 'usual_room' = 'Room A' for user EMPLOYEE_1."}
+FINAL ANSWER:
+Status: Saved  
+Details: Your usual room "Room A" has been saved successfully.  
+Note: Let me know if you need to book it or anything else!
+------------------------------------------------------------------------
+
+[Question 2]
+USER: Book my usual room next Monday 2 to 4 PM for 8 people for Team meeting.
+TOOL CALL: book_room({'employee_id': 'EMPLOYEE_1', 'room': 'Room A', 'date': '2030-01-07', 'start_time': '14:00', 'end_time': '16:00', 'people': 8, 'title': 'Team meeting'})
+TOOL RESULT (book_room): {"status": "success", "message": "Room booked successfully.", "booking": {"booking_id": "BOOKING-1", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-07", "start_time": "14:00", "end_time": "16:00", "people": 8, "title": "Team meeting", "status": "active"}}
+FINAL ANSWER:
+Status: Confirmed  
+Details: Your room "Room A" has been successfully booked for the Team meeting on 2030-01-07 from 14:00 to 16:00 for 8 people.  
+Note: Let me know if you need any further assistance!
+------------------------------------------------------------------------
+
+[Question 3]
+USER: Move that booking to 4 PM.
+TOOL CALL: get_my_bookings({'employee_id': 'EMPLOYEE_1'})
+TOOL RESULT (get_my_bookings): {"status": "success", "employee_id": "EMPLOYEE_1", "count": 1, "bookings": [{"booking_id": "BOOKING-1", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-07", "start_time": "14:00", "end_time": "16:00", "people": 8, "title": "Team meeting", "status": "active"}]}
+TOOL CALL: book_room({'employee_id': 'EMPLOYEE_1', 'room': 'Room A', 'date': '2030-01-07', 'start_time': '16:00', 'end_time': '18:00', 'people': 8, 'title': 'Team meeting'})
+TOOL CALL: cancel_booking({'employee_id': 'EMPLOYEE_1', 'booking_id': 'BOOKING-1'})
+TOOL RESULT (book_room): {"status": "success", "message": "Room booked successfully.", "booking": {"booking_id": "BOOKING-2", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-07", "start_time": "16:00", "end_time": "18:00", "people": 8, "title": "Team meeting", "status": "active"}}
+TOOL RESULT (cancel_booking): {"status": "success", "message": "Booking BOOKING-1 has been cancelled.", "booking": {"booking_id": "BOOKING-1", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-07", "start_time": "14:00", "end_time": "16:00", "people": 8, "title": "Team meeting", "status": "cancelled"}}
+FINAL ANSWER:
+Status: Confirmed  
+Details: Your booking has been successfully moved to "Room A" on 2030-01-07 from 16:00 to 18:00 for the Team meeting with 8 people. The previous booking from 14:00 to 16:00 has been cancelled.  
+Note: Let me know if you need anything else!
+------------------------------------------------------------------------
+
+########################################################################
+EMPLOYEE: EMPLOYEE_1 | THREAD: EMPLOYEE_1-chat-2
+########################################################################
+
+[Question 4]
+USER: Book my usual room next Wednesday 10 to 11 for 2 people for 1:1 with Colleague.
+TOOL CALL: get_memories({})
+TOOL RESULT (get_memories): {"status": "success", "memories": {"usual_room": "Room A"}}
+TOOL CALL: book_room({'employee_id': 'EMPLOYEE_1', 'room': 'Room A', 'date': '2030-01-09', 'start_time': '10:00', 'end_time': '11:00', 'people': 2, 'title': '1:1 with Colleague'})
+TOOL RESULT (book_room): {"status": "success", "message": "Room booked successfully.", "booking": {"booking_id": "BOOKING-3", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-09", "start_time": "10:00", "end_time": "11:00", "people": 2, "title": "1:1 with Colleague", "status": "active"}}
+FINAL ANSWER:
+Status: Confirmed  
+Details: Your usual room "Room A" has been successfully booked for a 1:1 with Colleague on January 9, 2030, from 10:00 to 11:00 for 2 people.  
+Note: Booking ID is BOOKING-3.
+------------------------------------------------------------------------
+
+[Question 5]
+USER: Show my bookings for next week.
+TOOL CALL: get_my_bookings({'employee_id': 'EMPLOYEE_1'})
+TOOL RESULT (get_my_bookings): {"status": "success", "employee_id": "EMPLOYEE_1", "count": 2, "bookings": [{"booking_id": "BOOKING-2", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-07", "start_time": "16:00", "end_time": "18:00", "people": 8, "title": "Team meeting", "status": "active"}, {"booking_id": "BOOKING-3", "room": "Room A", "employee_id": "EMPLOYEE_1", "date": "2030-01-09", "start_time": "10:00", "end_time": "11:00", "people": 2, "title": "1:1 with Colleague", "status": "active"}]}
+FINAL ANSWER:
+Status: Confirmed  
+Details: You have the following bookings for next week:
+1. **Booking ID:** BOOKING-2  
+   - **Room:** Room A  
+   - **Date:** January 7, 2030  
+   - **Time:** 16:00 - 18:00  
+   - **People:** 8  
+   - **Title:** Team meeting  
+   - **Status:** Active  
+
+2. **Booking ID:** BOOKING-3  
+   - **Room:** Room A  
+   - **Date:** January 9, 2030  
+   - **Time:** 10:00 - 11:00  
+   - **People:** 2  
+   - **Title:** 1:1 with Colleague  
+   - **Status:** Active  
+
+Note: Let me know if you need any changes or cancellations.
+------------------------------------------------------------------------
+
+########################################################################
+EMPLOYEE: EMPLOYEE_2 | THREAD: EMPLOYEE_2-chat-1
+########################################################################
+
+[Question 6]
+USER: Book my usual room next Tuesday 11 to 12 for 4 people.
+TOOL CALL: get_memories({})
+TOOL RESULT (get_memories): {"status": "empty", "message": "Nothing saved for this user yet.", "memories": {}}
+FINAL ANSWER:
+Status: Needs Info  
+Details: Please provide the name of your usual meeting room so I can proceed with the booking.  
+Note: I currently don't have any saved preferences for you.
+------------------------------------------------------------------------
+
+FINAL bookings.json:
+[
+  {
+    "booking_id": "BOOKING-1",
+    "room": "Room A",
+    "employee_id": "EMPLOYEE_1",
+    "date": "2030-01-07",
+    "start_time": "14:00",
+    "end_time": "16:00",
+    "people": 8,
+    "title": "Team meeting",
+    "status": "cancelled"
+  },
+  {
+    "booking_id": "BOOKING-2",
+    "room": "Room A",
+    "employee_id": "EMPLOYEE_1",
+    "date": "2030-01-07",
+    "start_time": "16:00",
+    "end_time": "18:00",
+    "people": 8,
+    "title": "Team meeting",
+    "status": "active"
+  },
+  {
+    "booking_id": "BOOKING-3",
+    "room": "Room A",
+    "employee_id": "EMPLOYEE_1",
+    "date": "2030-01-09",
+    "start_time": "10:00",
+    "end_time": "11:00",
+    "people": 2,
+    "title": "1:1 with Colleague",
+    "status": "active"
+  }
+]

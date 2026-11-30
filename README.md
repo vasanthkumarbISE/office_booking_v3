@@ -10,6 +10,10 @@ A command-line meeting-room booking assistant built with LangChain, LangGraph, a
 - Store chat checkpoints and long-term employee preferences in local SQLite databases.
 - Run example conversations for employees `E101` and `E103`.
 
+## Sample output
+
+[`sample_run_output.txt`](./sample_run_output.txt) contains an anonymized copy of the demo output. Employee IDs, names, room names, meeting titles, booking IDs, and dates have been replaced with fictional values before publication.
+
 ## Requirements
 
 - Python 3.10 or later
